@@ -309,8 +309,87 @@
             font-style: italic;
         }
     </style>
+    <style id="site-theme">
+:root {
+    --site-navy: #002868;
+    --site-page: #FFFFF5;
+    --site-blue: #6598E9;
+}
+
+body {
+    background: var(--site-page) !important;
+    color: var(--site-navy) !important;
+    font-family: 'IBM Plex Serif', Georgia, serif !important;
+}
+
+body::before {
+    background-image: none !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--site-navy) !important;
+    font-family: 'IBM Plex Serif', Georgia, serif !important;
+}
+
+button, input, select, textarea {
+    font-family: 'IBM Plex Serif', Georgia, serif !important;
+}
+
+code, pre, kbd, samp, textarea[id*="code" i] {
+    font-family: 'IBM Plex Mono', 'Courier New', monospace !important;
+}
+
+.site-nav {
+    box-sizing: border-box;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    min-height: 56px;
+    padding: 12px clamp(16px, 4vw, 36px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: var(--site-navy);
+    color: #fff;
+    text-align: left;
+    font-family: 'IBM Plex Serif', Georgia, serif;
+    position: relative;
+    z-index: 1001;
+}
+
+.site-nav a {
+    color: #fff !important;
+    text-decoration: none;
+}
+
+.site-nav__brand {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.site-nav__home {
+    padding: 7px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.site-nav__home:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+@media (max-width: 480px) {
+    .site-nav { padding: 10px 14px; }
+    .site-nav__brand { font-size: 15px; }
+}
+    </style>
 </head>
 <body>
+    <nav class="site-nav" aria-label="Site navigation">
+        <a class="site-nav__brand" href="class-assignments.html">Ms. Elgin | Cyber 101 &amp; AP CSP</a>
+        <a class="site-nav__home" href="class-assignments.html" aria-label="Student home" title="Student home"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg></a>
+    </nav>
     <div class="container">
         <div class="header">
             <h1>ELT5 Re-assessment Mandatory Study Guide</h1>
@@ -321,7 +400,7 @@
             <strong>IMPORTANT: Read Carefully</strong><br><br>
             Re-assessment is an opportunity for reflection and growth, not simply a chance to "try again." The purpose of re-assessment is to demonstrate that you have invested time in understanding the concepts you initially struggled with and have developed stronger skills through deliberate practice.<br><br>
             This mandatory study guide is designed to help you identify gaps in your understanding and build the knowledge needed for success. Completing this guide shows that you are taking ownership of your learning and are committed to improving your skills.<br><br>
-            <strong>You must complete and submit this study guide BEFORE attempting your re-assessment. Failure to do so will result in Mrs. Wright not scoring your re-assessment.</strong> Skipping this preparation demonstrates that you are not investing in your own growth and are not ready to show improved understanding.
+            <strong>You must complete and submit this study guide BEFORE attempting your re-assessment. Failure to do so will result in Ms. Elgin not scoring your re-assessment.</strong> Skipping this preparation demonstrates that you are not investing in your own growth and are not ready to show improved understanding.
         </div>
 
         <div id="setupSection" class="setup-section">
@@ -590,7 +669,7 @@ else:
                 ],
                 answer: "any",
                 hint: "There's no wrong answer here - just be honest about what resources helped you learn.",
-                explanation: "Thank you for sharing which resources you used! This helps Mrs. Wright understand how students learn best."
+                explanation: "Thank you for sharing which resources you used! This helps Ms. Elgin understand how students learn best."
             }
         ];
 
@@ -708,7 +787,7 @@ else:
                 studentAnswers[index].attempts = 1;
                 studentAnswers[index].correct = true;
                 correctCount++;
-                feedback.innerHTML = '<div class="feedback correct">Thank you for sharing! This information helps Mrs. Wright understand how students learn best.</div>';
+                feedback.innerHTML = '<div class="feedback correct">Thank you for sharing! This information helps Ms. Elgin understand how students learn best.</div>';
                 document.querySelector(`#question-${index} .check-button`).disabled = true;
                 document.getElementById(`next-${index}`).style.display = 'inline-block';
                 return;
