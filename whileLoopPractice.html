@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#002868">
+    <title>Python While Loop Practice</title>
+    <style>
+        :root {
+            --navy: #002868;
+            --blue: #6598E9;
+            --red: #BF0A30;
+            --paper: #FFFFF5;
+            --pink-light: #f9e2ed;
+            --yellow: #f5c842;
+            --ink: #24334a;
+            --muted: #59677a;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: 'IBM Plex Serif', Georgia, serif;
+            line-height: 1.6;
+        }
+
+        .site-nav {
+            width: 100%;
+            min-height: 56px;
+            padding: 12px clamp(16px, 4vw, 36px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            background: var(--navy);
+            color: #fff;
+        }
+
+        .site-nav a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .site-nav__brand {
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .site-nav__home {
+            display: inline-flex;
+            align-items: center;
+            padding: 7px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        a:focus-visible {
+            outline: 3px solid var(--yellow);
+            outline-offset: 3px;
+        }
+
+        .hero {
+            padding: 24px 20px 28px;
+            background: var(--pink-light);
+            border-bottom: 6px solid var(--yellow);
+        }
+
+        .hero-inner, main, footer {
+            width: min(940px, calc(100% - 32px));
+            margin-inline: auto;
+        }
+
+        .brand {
+            color: var(--red);
+            font-size: .95rem;
+            font-weight: 800;
+        }
+
+        h1 {
+            margin: 12px 0 8px;
+            color: var(--navy);
+            font-size: clamp(2rem, 5vw, 3rem);
+            line-height: 1.12;
+        }
+
+        .hero p {
+            max-width: 760px;
+            margin: 0;
+            color: var(--muted);
+            font-size: 1.08rem;
+        }
+
+        main { padding-block: 26px 48px; }
+
+        .intro {
+            margin-bottom: 22px;
+            padding: 17px 20px;
+            border-left: 5px solid var(--blue);
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        .intro p { margin: 0; }
+
+        .scenario {
+            margin: 18px 0;
+            padding: 20px;
+            border: 1px solid #dce3eb;
+            border-left: 5px solid var(--blue);
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 5px 16px rgb(36 51 74 / 7%);
+        }
+
+        .scenario h2 {
+            margin: 0 0 12px;
+            color: var(--navy);
+            font-size: clamp(1.25rem, 3vw, 1.55rem);
+            line-height: 1.3;
+        }
+
+        .scenario p { margin: 10px 0; }
+        .scenario strong { color: var(--navy); }
+
+        code {
+            padding: 2px 5px;
+            border-radius: 4px;
+            background: #eef2f8;
+            color: var(--navy);
+            font-family: 'IBM Plex Mono', 'Courier New', monospace;
+            font-size: .94em;
+        }
+
+        pre {
+            margin: 12px 0;
+            padding: 15px;
+            overflow-x: auto;
+            border-radius: 8px;
+            background: var(--navy);
+            color: #fff;
+            font-family: 'IBM Plex Mono', 'Courier New', monospace;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+
+        pre code {
+            padding: 0;
+            background: transparent;
+            color: inherit;
+        }
+
+        .output {
+            margin-top: 12px !important;
+            padding: 12px 15px;
+            border-left: 4px solid var(--yellow);
+            border-radius: 5px;
+            background: #fff8dc;
+        }
+
+        .output pre {
+            margin-bottom: 0;
+            background: #f2f5fa;
+            color: var(--ink);
+        }
+
+        footer {
+            padding-bottom: 24px;
+            color: var(--muted);
+            font-size: .9rem;
+        }
+
+        @media (max-width: 480px) {
+            .site-nav { padding: 10px 14px; }
+            .site-nav__brand { font-size: 15px; }
+            .scenario { padding: 16px; }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=IBM+Plex+Serif:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="site-nav" aria-label="Site navigation">
+        <a class="site-nav__brand" href="class-assignments.html">Ms. Elgin | Cyber 101 &amp; AP CSP</a>
+        <a class="site-nav__home" href="class-assignments.html" aria-label="Student Home" title="Student Home">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/>
+            </svg>
+        </a>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <div class="brand">MS. ELGIN'S CLASSROOM</div>
+            <h1>Python While Loop Practice</h1>
+            <p>8 Drone Programming Scenarios</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="intro">
+            <p>For each scenario, write a Python <code>while</code> loop that follows the instructions. Track how variables change each time through the loop, and check that your stopping condition is correct.</p>
+        </div>
+
+        <section class="scenario" aria-labelledby="scenario-1">
+            <h2 id="scenario-1">Scenario 1: Delivery Drone Battery Monitor</h2>
+            <p>A delivery drone monitors its battery during a return flight to the warehouse. The battery starts at 100% and decreases by 8% per minute as it travels home.</p>
+            <p><strong>Your task:</strong> Write a <code>while</code> loop that continues as long as <code>batteryLevel</code> is greater than 0. Each iteration, display the current battery percentage, then decrease <code>batteryLevel</code> by 8.</p>
+            <pre><code>batteryLevel = 100
+# Write your while loop here</code></pre>
+            <div class="output"><strong>Expected output (first few lines):</strong><pre>Battery level: 100%
+Battery level: 92%
+Battery level: 84%</pre></div>
+        </section>
+
+        <section class="scenario" aria-labelledby="scenario-2">
+            <h2 id="scenario-2">Scenario 2: Drone Package Delivery Counter</h2>
+            <p>A drone delivery service tracks completed deliveries for the day. The drone starts with delivery number 1 and continues until completing delivery number 12.</p>
+            <p><strong>Your task:</strong> Write a <code>while</code> loop that continues as long as <code>deliveryNumber</code> is less than or equal to 12. Each iteration, display which delivery is being completed, then increase <code>deliveryNumber</code> by 1.</p>
+            <pre><code>deliveryNumber = 1
+# Write your while loop here</code></pre>
+            <div class="output"><strong>Expected output (first few lines):</strong><pre>Completing delivery 1
+Completing delivery 2
+Completing delivery 3</pre></div>
+            <p><strong>Remember:</strong> Update the counter inside the loop, or it will run forever.</p>
+        </section>
+
+        <section class="scenario" aria-labelledby="scenario-3">
+            <h2 id="scenario-3">Scenario 3: Drone Altitude Descent</h2>
+            <p>A delivery drone is descending from its cruising altitude of 150 feet to a safe landing altitude of 10 feet. The drone descends 20 feet per second.</p>
+            <p><strong>Your task:</strong> Write a <code>while</code> loop that continues as long as <code>altitude</code> is greater than 10. Each iteration, display the current altitude in feet, then decrease <code>altitude</code> by 20.</p>
+            <pre><code>altitude = 150
+# Write your while loop here</code></pre>
+            <div class="output"><strong>Expected output (first few lines):</strong><pre>Current altitude: 150 feet
+Current altitude: 130 feet
+Current altitude: 110 feet</pre></div>
+            <p><strong>Hint:</strong> The loop stops when the condition becomes false. Watch what the final altitude is when the loop exits.</p>
+        </section>
+
+        <section class="scenario" aria-labelledby="scenario-4">
+            <h2 id="scenario-4">Scenario 4: Drone Cooling System</h2>
+            <p>A drone's motor has overheated to 92 degrees Celsius and must cool down to a safe 65 degrees. The cooling system lowers the temperature by 3 degrees per minute.</p>
+            <p><strong>Your task:</strong> Create a variable called <code>motorTemp</code> and set it to 92. Write a <code>while</code> loop that continues as long as <code>motorTemp</code> is greater than 65. Each iteration, display the current motor temperature, then decrease <code>motorTemp</code> by 3. After the loop, print <code>Safe operating temperature reached.</code></p>
+            <div class="output"><strong>Expected output (first few lines):</strong><pre>Motor temperature: 92 degrees
+Motor temperature: 89 degrees
+Motor temperature: 86 degrees</pre></div>
+        </section>
+
+        <section class="scenario" aria-labelledby="scenario-5">
+            <h2 id="scenario-5">Scenario 5: Drone Package Loading</h2>
+            <p>A delivery drone can carry a maximum of 50 ounces. The system loads packages one at a time and tracks the total weight being carried.</p>
+            <p><strong>Your task:</strong> Create a variable for total weight starting at 0. Write a <code>while</code> loop that continues as long as total weight is less than 50. Each iteration, ask the user to input the next package weight using <code>int(input("Enter package weight: "))</code>, add it to the total, then display the new total. After the loop, print <code>Maximum capacity reached.</code></p>
+            <div class="output"><strong>Example output with 8 oz, 12 oz, 15 oz, and 18 oz packages:</strong><pre>Enter package weight: 8
+Total weight: 8 oz
+Enter package weight: 12
+Total weight: 20 oz
+Enter package weight: 15
+Total weight: 35 oz
+Enter package weight: 18
+Total weight: 53 oz
+Maximum capacity reached.</pre></div>
+        </section>
+
+        <section class="scenario" aria-labelledby="scenario-6">
+            <h2 id="scenario-6">Scenario 6: Drone Camera Zoom Level</h2>
+            <p>A surveillance drone increases its camera zoom to identify a package address, but zooming drains battery power.</p>
+            <p><strong>Your task:</strong> Create a variable for zoom level starting at 5 and battery starting at 100. Write a <code>while</code> loop that continues as long as the zoom level is less than or equal to 40 <strong>and</strong> battery is greater than 25. Each iteration, display the current zoom level and battery percentage, then increase <code>zoomLevel</code> by 8 and decrease <code>battery</code> by 15.</p>
+            <div class="output"><strong>Expected output (first few lines):</strong><pre>Zoom level: 5x, Battery: 100%
+Zoom level: 13x, Battery: 85%
+Zoom level: 21x, Battery: 70%</pre></div>
+        </section>
+
+        <section class="scenario" aria-labelledby="scenario-7">
+            <h2 id="scenario-7">Scenario 7: Drone Distance Sensor</h2>
+            <p>A drone uses sensors to detect its distance from an obstacle. Starting at 500 centimeters away, it moves closer by 45 centimeters each second. The avoidance system should activate when the distance is less than 100 centimeters.</p>
+            <p><strong>Your task:</strong> Create a variable for distance starting at 500. Write a <code>while</code> loop that continues as long as it is <strong>not</strong> true that distance is less than 100. Each iteration, display the distance from the obstacle in centimeters, then decrease distance by 45. After the loop, print <code>Avoidance system activated.</code></p>
+            <div class="output"><strong>Expected output (first few lines):</strong><pre>Distance from obstacle: 500 cm
+Distance from obstacle: 455 cm
+Distance from obstacle: 410 cm</pre></div>
+        </section>
+
+        <section class="scenario" aria-labelledby="scenario-8">
+            <h2 id="scenario-8">Scenario 8: Drone Authorization Code (Advanced)</h2>
+            <p>A commercial drone requires the operator to enter a valid authorization code before takeoff. Valid codes are between 3000 and 3999.</p>
+            <p><strong>Your task:</strong> Create a variable called <code>authCode</code> and set it to 0. Write a <code>while</code> loop that continues as long as <code>authCode</code> is less than 3000 <strong>or</strong> greater than 3999. Inside the loop, use <code>int(input("Enter authorization code (3000-3999): "))</code> to get input and store it in <code>authCode</code>. After the loop, print <code>Authorization confirmed. Drone ready for takeoff.</code></p>
+            <div class="output"><strong>Example output with invalid then valid input:</strong><pre>Enter authorization code (3000-3999): 1500
+Enter authorization code (3000-3999): 3456
+Authorization confirmed. Drone ready for takeoff.</pre></div>
+        </section>
+    </main>
+
+    <footer>
+        Practice activity for Cyber 101 and AP Computer Science Principles. Submit work through Canvas as directed by your teacher.
+    </footer>
+</body>
+</html>
