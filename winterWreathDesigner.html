@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Winter Wreath Designer | Python Turtle Lab</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --evergreen: #164b35;
+            --deep-green: #103b2a;
+            --holly-red: #b52e3b;
+            --berry: #8f202d;
+            --cream: #fffaf0;
+            --paper: #ffffff;
+            --pale-green: #edf5ed;
+            --pale-red: #fff0ed;
+            --gold: #d7ae55;
+            --ink: #26352c;
+            --muted: #647168;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--cream);
+            color: var(--ink);
+            font-family: 'IBM Plex Serif', Georgia, serif;
+            line-height: 1.65;
+        }
+
+        .site-nav {
+            min-height: 56px;
+            padding: 10px clamp(16px, 4vw, 36px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            background: var(--deep-green);
+            color: #fff;
+        }
+
+        .site-nav a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .site-nav__brand {
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .site-nav__home {
+            padding: 6px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .site-nav__home:hover {
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        main {
+            width: min(900px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 28px 0 56px;
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: clamp(28px, 6vw, 54px);
+            border-radius: 18px;
+            background: var(--evergreen);
+            color: #fff;
+            box-shadow: 0 8px 22px rgba(16, 59, 42, 0.15);
+        }
+
+        .hero::after {
+            content: "❋";
+            position: absolute;
+            right: 7%;
+            top: 10px;
+            color: rgba(255, 255, 255, 0.15);
+            font-size: clamp(100px, 22vw, 210px);
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .eyebrow {
+            margin: 0 0 6px;
+            color: #e8cf8e;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1, h2, h3, p {
+            margin-top: 0;
+        }
+
+        h1 {
+            position: relative;
+            z-index: 1;
+            margin-bottom: 8px;
+            color: #fff;
+            font-size: clamp(2rem, 6vw, 3.4rem);
+            line-height: 1.15;
+        }
+
+        .hero p:last-child {
+            position: relative;
+            z-index: 1;
+            max-width: 620px;
+            margin-bottom: 0;
+            color: #e8f0e9;
+            font-size: 1.08rem;
+        }
+
+        .hero-rule {
+            width: 92px;
+            height: 5px;
+            margin: 20px 0;
+            border-radius: 5px;
+            background: var(--holly-red);
+        }
+
+        .overview {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 18px;
+            margin: 22px 0;
+        }
+
+        .card, .step, .challenge {
+            padding: 22px;
+            border: 1px solid #e3e7df;
+            border-radius: 12px;
+            background: var(--paper);
+            box-shadow: 0 3px 12px rgba(24, 55, 37, 0.05);
+        }
+
+        .card h2, .step h2, .challenge h2 {
+            margin-bottom: 10px;
+            color: var(--evergreen);
+            font-size: 1.35rem;
+        }
+
+        .mission {
+            border-top: 5px solid var(--holly-red);
+        }
+
+        .time {
+            border-top: 5px solid var(--gold);
+        }
+
+        .mission p:last-child, .time p:last-child {
+            margin-bottom: 0;
+        }
+
+        .step {
+            margin: 18px 0;
+            border-left: 5px solid var(--evergreen);
+        }
+
+        .step:nth-of-type(even) {
+            border-left-color: var(--holly-red);
+        }
+
+        .step h2 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .step-number {
+            display: inline-grid;
+            width: 32px;
+            height: 32px;
+            flex: 0 0 32px;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--pale-green);
+            color: var(--evergreen);
+            font-size: 0.95rem;
+        }
+
+        .step:nth-of-type(even) .step-number {
+            background: var(--pale-red);
+            color: var(--berry);
+        }
+
+        .example {
+            padding: 16px 18px;
+            border-radius: 9px;
+            background: var(--pale-green);
+        }
+
+        .example p:last-child {
+            margin-bottom: 0;
+        }
+
+        .example-title {
+            margin-bottom: 8px;
+            color: var(--evergreen);
+            font-weight: 700;
+        }
+
+        pre {
+            overflow-x: auto;
+            margin: 12px 0;
+            padding: 18px;
+            border: 1px solid #e4e6dd;
+            border-left: 5px solid var(--holly-red);
+            border-radius: 8px;
+            background: #faf9f4;
+            color: #26352c;
+            font: 0.93rem/1.55 'Courier New', monospace;
+            tab-size: 4;
+        }
+
+        code {
+            padding: 2px 5px;
+            border-radius: 4px;
+            background: #f0f2ed;
+            color: var(--berry);
+            font-family: 'Courier New', monospace;
+            font-size: 0.93em;
+        }
+
+        .tip {
+            margin-top: 14px;
+            padding: 13px 15px;
+            border-radius: 8px;
+            background: var(--pale-red);
+        }
+
+        .tip strong {
+            color: var(--berry);
+        }
+
+        ul, ol {
+            padding-left: 24px;
+        }
+
+        li {
+            margin: 5px 0;
+        }
+
+        .challenge {
+            margin-top: 22px;
+            border: 2px solid var(--holly-red);
+            background: #fffdf9;
+        }
+
+        .challenge h2 {
+            color: var(--berry);
+        }
+
+        .checklist {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px 20px;
+            padding: 0;
+            list-style: none;
+        }
+
+        .checklist li {
+            position: relative;
+            margin: 0;
+            padding-left: 27px;
+        }
+
+        .checklist li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--evergreen);
+            font-weight: 700;
+        }
+
+        .footer-note {
+            margin-top: 26px;
+            color: var(--muted);
+            font-size: 0.92rem;
+            text-align: center;
+        }
+
+        @media (max-width: 620px) {
+            .overview, .checklist {
+                grid-template-columns: 1fr;
+            }
+
+            .site-nav__brand {
+                font-size: 15px;
+            }
+
+            .card, .step, .challenge {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="site-nav" aria-label="Site navigation">
+        <a class="site-nav__brand" href="class-assignments.html">Ms. Elgin | Cyber 101 &amp; AP CSP</a>
+        <a class="site-nav__home" href="class-assignments.html" aria-label="Student home" title="Student home"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg></a>
+    </nav>
+
+    <main>
+        <header class="hero">
+            <p class="eyebrow">Python Turtle Graphics Lab</p>
+            <h1>Winter Wreath Designer</h1>
+            <div class="hero-rule" aria-hidden="true"></div>
+            <p>Use Python's turtle graphics to draw a cheerful wreath with evergreen branches, bright ornaments, holly berries, and your own finishing touches.</p>
+        </header>
+
+        <section class="overview" aria-label="Lab overview">
+            <article class="card mission">
+                <h2>Your Mission</h2>
+                <p>Design and draw a festive winter wreath using the Python <code>turtle</code> library. Your wreath needs a circular green base, colorful ornaments, and a small cluster of berries. Add a bow or a holiday message if you have time.</p>
+            </article>
+            <article class="card time">
+                <h2>Before You Begin</h2>
+                <p><strong>Time:</strong> 30 minutes</p>
+                <p><strong>You'll practice:</strong> coordinates, circles, color, pen movement, and filled shapes.</p>
+            </article>
+        </section>
+
+        <section class="step">
+            <h2><span class="step-number">1</span>Set Up the Turtle Screen</h2>
+            <p>Copy this starter code into your Python file. It creates a screen, sets its background and title, and makes a turtle named <code>wreathTurtle</code>.</p>
+            <pre>import turtle
+
+# Set up the screen
+screen = turtle.Screen()
+screen.bgcolor("ivory")
+screen.title("Winter Wreath Designer")
+
+# Create your turtle
+wreathTurtle = turtle.Turtle()
+wreathTurtle.speed(5)
+wreathTurtle.penup()
+
+# YOUR CODE GOES HERE
+# Draw your wreath base and decorations!
+
+screen.mainloop()</pre>
+            <p>Keep your drawing commands above <code>screen.mainloop()</code>. The main loop keeps the drawing window open after your program finishes.</p>
+        </section>
+
+        <section class="step">
+            <h2><span class="step-number">2</span>Draw the Wreath Base</h2>
+            <p>Start by drawing a large green circle. The turtle begins at the center facing right. Move it down before drawing so the circle is centered around the origin.</p>
+            <pre># Draw the outside edge of the wreath
+wreathTurtle.goto(0, -110)
+wreathTurtle.pensize(24)
+wreathTurtle.color("darkgreen")
+wreathTurtle.pendown()
+wreathTurtle.circle(110)
+wreathTurtle.penup()</pre>
+            <p>Try a second, slightly smaller circle to add texture to the greenery. Move to <code>(0, -92)</code>, set the pen size to around <code>12</code>, choose another shade of green, and draw a circle with radius <code>92</code>.</p>
+            <p class="tip"><strong>Circle tip:</strong> With the turtle facing right, <code>circle(radius)</code> draws a circle whose center is to the turtle's left. Starting at <code>(0, -110)</code> places the center at approximately <code>(0, 0)</code>.</p>
+        </section>
+
+        <section class="step">
+            <h2><span class="step-number">3</span>Add Colorful Ornaments</h2>
+            <p>Use filled circles for ornaments. Move the turtle to a point on the wreath, lower the pen, choose a color, and surround the circle command with <code>begin_fill()</code> and <code>end_fill()</code>.</p>
+            <pre># Example: draw one red ornament
+wreathTurtle.penup()
+wreathTurtle.goto(0, 98)
+wreathTurtle.pendown()
+wreathTurtle.color("red")
+wreathTurtle.begin_fill()
+wreathTurtle.circle(12)
+wreathTurtle.end_fill()
+wreathTurtle.penup()</pre>
+            <p>Repeat the steps at different positions around the wreath. Try colors such as red, gold, and white, and vary the circle size. When the turtle faces right, the center of each circle is above its starting position.</p>
+            <p class="tip"><strong>Try these positions:</strong> <code>(0, 98)</code>, <code>(85, 58)</code>, <code>(85, -82)</code>, <code>(0, -122)</code>, <code>(-85, -82)</code>, and <code>(-85, 58)</code>. These place the ornament centers around the green ring.</p>
+        </section>
+
+        <section class="step">
+            <h2><span class="step-number">4</span>Make a Holly Berry Cluster</h2>
+            <p>Add two or three small red berries close together. Use the same filled-circle pattern as the ornaments, but make the radius smaller, around <code>5</code> or <code>6</code>.</p>
+            <ul>
+                <li>Move to a spot on the wreath with <code>wreathTurtle.goto(x, y)</code>.</li>
+                <li>Set a red color and draw a small filled circle.</li>
+                <li>Move a short distance and draw another berry beside it.</li>
+                <li>Repeat in another spot if you want more holly.</li>
+            </ul>
+            <p>Remember to use <code>penup()</code> before moving between berries so you don't draw a line across your wreath.</p>
+        </section>
+
+        <section class="step">
+            <h2><span class="step-number">5</span>Design a Bow</h2>
+            <p>A bow is an optional decoration. You can make two loops with circles, then add a small filled circle in the middle for the knot. Use red or gold to make it stand out.</p>
+            <ul>
+                <li>Move to the top or bottom of the wreath.</li>
+                <li>Draw a small circle or diamond on each side for the bow loops.</li>
+                <li>Add a smaller filled circle in the middle as the knot.</li>
+                <li>For a diamond, use <code>forward()</code> and <code>right(90)</code> to draw four equal sides.</li>
+            </ul>
+            <p>Keep the pen lifted while moving between separate bow pieces to avoid unwanted lines.</p>
+        </section>
+
+        <section class="challenge">
+            <h2>Wreath Checklist</h2>
+            <p>Your finished design should include:</p>
+            <ul class="checklist">
+                <li>A circular wreath base drawn in green</li>
+                <li>At least 5 colorful ornaments</li>
+                <li>A cluster of 2-3 small berries</li>
+                <li>Different colors or sizes for visual variety</li>
+                <li>Comments describing the main parts of your code</li>
+                <li><code>penup()</code> and <code>pendown()</code> used to control drawing</li>
+            </ul>
+        </section>
+
+        <section class="step">
+            <h2>Helpful Turtle Commands</h2>
+            <ul>
+                <li><code>wreathTurtle.goto(x, y)</code> - move to a coordinate</li>
+                <li><code>wreathTurtle.penup()</code> - move without drawing</li>
+                <li><code>wreathTurtle.pendown()</code> - draw while moving</li>
+                <li><code>wreathTurtle.color("red")</code> - change the pen and fill color</li>
+                <li><code>wreathTurtle.circle(radius)</code> - draw a circle</li>
+                <li><code>wreathTurtle.begin_fill()</code> / <code>end_fill()</code> - fill a shape</li>
+                <li><code>wreathTurtle.forward(distance)</code> - move forward</li>
+                <li><code>wreathTurtle.left(angle)</code> / <code>right(angle)</code> - turn</li>
+            </ul>
+            <div class="tip"><strong>If you finish early:</strong> Draw a holiday message with <code>wreathTurtle.write("Happy Holidays!")</code>, add more ornaments, or scatter a few snowflakes around the screen.</div>
+        </section>
+
+        <p class="footer-note">Make it merry, make it yours, and keep drawing!</p>
+    </main>
+</body>
+</html>
