@@ -107,6 +107,51 @@
 
         .intro p { margin: 0; }
 
+        .email-entry {
+            margin-bottom: 22px;
+            padding: 20px;
+            border-left: 5px solid var(--blue);
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        .email-entry h2 {
+            margin: 0 0 8px;
+            color: var(--navy);
+            font-size: 1.35rem;
+        }
+
+        .email-entry p {
+            margin: 8px 0 14px;
+        }
+
+        .email-form {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: end;
+            gap: 10px;
+        }
+
+        .email-field {
+            display: grid;
+            flex: 1 1 260px;
+            gap: 5px;
+            font-weight: 700;
+        }
+
+        .email-field input {
+            min-height: 44px;
+            padding: 8px 10px;
+            border: 1px solid #8794a5;
+            border-radius: 7px;
+            font: inherit;
+        }
+
+        .email-note {
+            color: var(--muted);
+            font-size: .92rem;
+        }
+
         .question {
             min-width: 0;
             margin: 0;
@@ -117,7 +162,7 @@
             box-shadow: 0 5px 16px rgb(36 51 74 / 6%);
         }
 
-        .question[hidden], .results[hidden], .controls [hidden] { display: none; }
+        [hidden] { display: none !important; }
 
         .question legend {
             padding: 0 6px;
@@ -280,9 +325,21 @@
             <p><strong>How to practice:</strong> Read each question carefully and trace the code one pass at a time. You get two attempts per question, with feedback to help you reason through the answer.</p>
         </div>
 
-        <form id="iteration-quiz">
+        <section class="email-entry" id="email-entry" aria-labelledby="email-heading">
+            <h2 id="email-heading">Before You Start</h2>
+            <p>Enter your school email address. It will appear on the practice-complete screen. This page does not send or save your email.</p>
+            <form class="email-form" id="email-form">
+                <label class="email-field" for="student-email">
+                    School email address
+                    <input id="student-email" name="student-email" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required>
+                </label>
+                <button type="submit">Start practice</button>
+            </form>
+        </section>
+
+        <form id="iteration-quiz" hidden>
             <p class="question-count" id="question-count" aria-live="polite"></p>
-            <progress id="question-progress" value="1" max="10" aria-label="Question progress"></progress>
+            <progress id="question-progress" value="1" max="16" aria-label="Question progress"></progress>
             <fieldset class="question" data-answer="true" data-answer-text="Repeating a set of instructions" data-explanation="Iteration means repeating a set of instructions. A loop is one way to create iteration.">
                 <legend>What does iteration mean in programming?</legend>
                 <p>Choose the best definition.</p>
@@ -340,12 +397,82 @@ while grade != "M":
                 <p class="feedback" aria-live="polite"></p>
             </fieldset>
 
+            <fieldset class="question" data-answer="0" data-answer-text="0" data-explanation="range(3) starts at 0, so 0 is the first value assigned to number.">
+                <legend>What is the first value assigned to <code>number</code>?</legend>
+                <pre>for number in range(3):
+    print(number)</pre>
+                <div class="choices">
+                    <label class="choice"><input type="radio" name="q6" value="0"> 0</label>
+                    <label class="choice"><input type="radio" name="q6" value="1"> 1</label>
+                    <label class="choice"><input type="radio" name="q6" value="3"> 3</label>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+            </fieldset>
+
+            <fieldset class="question" data-answer="5" data-answer-text="5" data-explanation="range(2, 6) starts at 2 and stops before 6. The values are 2, 3, 4, and 5, so 5 is the final value." hidden>
+                <legend>What is the last value printed?</legend>
+                <pre>for number in range(2, 6):
+    print(number)</pre>
+                <label for="q7">Enter the last value:</label><br>
+                <input class="short-answer" id="q7" name="q7" type="text" inputmode="numeric" autocomplete="off">
+                <p class="feedback" aria-live="polite"></p>
+            </fieldset>
+
+            <fieldset class="question" data-answer="4" data-answer-text="4 times" data-explanation="The string loop visits each character once. The word loop has four characters, so the loop runs four times." hidden>
+                <legend>How many times does this loop run?</legend>
+                <pre>for letter in "loop":
+    print(letter)</pre>
+                <div class="choices">
+                    <label class="choice"><input type="radio" name="q8" value="3"> 3 times</label>
+                    <label class="choice"><input type="radio" name="q8" value="4"> 4 times</label>
+                    <label class="choice"><input type="radio" name="q8" value="5"> 5 times</label>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+            </fieldset>
+
+            <fieldset class="question" data-answer="3" data-answer-text="3 times" data-explanation="count starts at 0. The loop prints for count values 0, 1, and 2. After count becomes 3, the condition count &lt; 3 is False." hidden>
+                <legend>How many times is a number printed?</legend>
+                <pre>count = 0
+while count &lt; 3:
+    print(count)
+    count = count + 1</pre>
+                <div class="choices">
+                    <label class="choice"><input type="radio" name="q9" value="2"> 2 times</label>
+                    <label class="choice"><input type="radio" name="q9" value="3"> 3 times</label>
+                    <label class="choice"><input type="radio" name="q9" value="4"> 4 times</label>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+            </fieldset>
+
+            <fieldset class="question" data-answer="4" data-answer-text="4" data-explanation="range(4) runs four times. Each pass adds 1 to count, so count ends at 4." hidden>
+                <legend>What is the final value of <code>count</code>?</legend>
+                <pre>count = 0
+for item in range(4):
+    count = count + 1
+print(count)</pre>
+                <label for="q10">Enter the final value:</label><br>
+                <input class="short-answer" id="q10" name="q10" type="text" inputmode="numeric" autocomplete="off">
+                <p class="feedback" aria-live="polite"></p>
+            </fieldset>
+
+            <fieldset class="question" data-answer="go" data-answer-text="It prints Go three times." data-explanation="range(3) has three values, so the loop body runs three times and prints Go on each pass." hidden>
+                <legend>What does this loop print?</legend>
+                <pre>for turn in range(3):
+    print("Go")</pre>
+                <div class="choices">
+                    <label class="choice"><input type="radio" name="q11" value="go"> Go three times</label>
+                    <label class="choice"><input type="radio" name="q11" value="once"> Go once</label>
+                    <label class="choice"><input type="radio" name="q11" value="never"> Nothing</label>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+            </fieldset>
+
             <fieldset class="question" data-answer="3,4,5,6,7,8" data-answer-text="3, 4, 5, 6, 7, 8" data-explanation="range(3, 9) starts at 3 and stops before 9, so it produces 3, 4, 5, 6, 7, and 8." hidden>
                 <legend>What values does <code>z</code> take, in order?</legend>
                 <pre>for z in range(3, 9):
     print(z)</pre>
-                <label for="q6">Enter the values separated by commas:</label><br>
-                <input class="short-answer" id="q6" name="q6" type="text" autocomplete="off" placeholder="Example: 1, 2, 3">
+                <label for="q12">Enter the values separated by commas:</label><br>
+                <input class="short-answer" id="q12" name="q12" type="text" autocomplete="off" placeholder="Example: 1, 2, 3">
                 <p class="feedback" aria-live="polite"></p>
             </fieldset>
 
@@ -355,8 +482,8 @@ while grade != "M":
     zum = 0
     zum = zum + z
 print(zum)</pre>
-                <label for="q7">Enter the final value of <code>zum</code>:</label><br>
-                <input class="short-answer" id="q7" name="q7" type="text" inputmode="numeric" autocomplete="off">
+                <label for="q13">Enter the final value of <code>zum</code>:</label><br>
+                <input class="short-answer" id="q13" name="q13" type="text" inputmode="numeric" autocomplete="off">
                 <p class="feedback" aria-live="polite"></p>
             </fieldset>
 
@@ -367,10 +494,10 @@ print(zum)</pre>
     for inner in range(3):
         print("101")</pre>
                 <div class="choices">
-                    <label class="choice"><input type="radio" name="q8" value="3"> 3 times</label>
-                    <label class="choice"><input type="radio" name="q8" value="5"> 5 times</label>
-                    <label class="choice"><input type="radio" name="q8" value="6"> 6 times</label>
-                    <label class="choice"><input type="radio" name="q8" value="9"> 9 times</label>
+                    <label class="choice"><input type="radio" name="q14" value="3"> 3 times</label>
+                    <label class="choice"><input type="radio" name="q14" value="5"> 5 times</label>
+                    <label class="choice"><input type="radio" name="q14" value="6"> 6 times</label>
+                    <label class="choice"><input type="radio" name="q14" value="9"> 9 times</label>
                 </div>
                 <p class="feedback" aria-live="polite"></p>
             </fieldset>
@@ -383,8 +510,8 @@ for character in message:
     if character == " " or character == "!":
         count = count + 1
 print(count)</pre>
-                <label for="q9">Enter the value printed:</label><br>
-                <input class="short-answer" id="q9" name="q9" type="text" inputmode="numeric" autocomplete="off">
+                                <label for="q15">Enter the value printed:</label><br>
+                                <input class="short-answer" id="q15" name="q15" type="text" inputmode="numeric" autocomplete="off">
                 <p class="feedback" aria-live="polite"></p>
             </fieldset>
 
@@ -398,8 +525,8 @@ for x in range(10):
     else:
         largeSum = largeSum + x
 print(largeSum - smallSum)</pre>
-                <label for="q10">Enter the printed value:</label><br>
-                <input class="short-answer" id="q10" name="q10" type="text" inputmode="numeric" autocomplete="off">
+                <label for="q16">Enter the printed value:</label><br>
+                <input class="short-answer" id="q16" name="q16" type="text" inputmode="numeric" autocomplete="off">
                 <p class="feedback" aria-live="polite"></p>
             </fieldset>
 
@@ -410,6 +537,7 @@ print(largeSum - smallSum)</pre>
             <p class="feedback" id="attempts" aria-live="polite">You have two attempts.</p>
             <section class="results" id="results" aria-labelledby="results-heading" hidden>
                 <h2 id="results-heading">Practice complete</h2>
+                <p id="completed-by"><strong>Completed by:</strong> <span id="completed-email"></span></p>
                 <p class="score" id="score" role="status" aria-live="polite"></p>
                 <button id="restart-quiz" type="button">Practice again</button>
             </section>
@@ -422,6 +550,10 @@ print(largeSum - smallSum)</pre>
 
     <script>
         const quiz = document.getElementById("iteration-quiz");
+        const emailForm = document.getElementById("email-form");
+        const emailEntry = document.getElementById("email-entry");
+        const emailInput = document.getElementById("student-email");
+        const completedEmail = document.getElementById("completed-email");
         const questions = Array.from(quiz.querySelectorAll(".question"));
         const questionCount = document.getElementById("question-count");
         const progress = document.getElementById("question-progress");
@@ -434,6 +566,7 @@ print(largeSum - smallSum)</pre>
         let currentQuestion = 0;
         let attemptsRemaining = 2;
         let correctCount = 0;
+        let studentEmail = "";
 
         function normalizeAnswer(value) {
             return value.trim().toLowerCase().replace(/\s+/g, "");
@@ -452,6 +585,19 @@ print(largeSum - smallSum)</pre>
             nextButton.hidden = true;
             questions[currentQuestion].querySelector(".feedback").textContent = "";
         }
+
+        emailForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            if (!emailInput.checkValidity()) {
+                emailInput.reportValidity();
+                return;
+            }
+
+            studentEmail = emailInput.value.trim();
+            emailEntry.hidden = true;
+            quiz.hidden = false;
+            showQuestion();
+        });
 
         checkButton.addEventListener("click", function () {
             const question = questions[currentQuestion];
@@ -509,6 +655,7 @@ print(largeSum - smallSum)</pre>
             controls.hidden = true;
             attemptsMessage.hidden = true;
             results.hidden = false;
+            completedEmail.textContent = studentEmail;
             score.textContent = "You answered " + correctCount + " out of " + questions.length + " questions correctly on your first or second attempt.";
         });
 
