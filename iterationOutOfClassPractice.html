@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#002868">
+    <title>Iteration Practice</title>
+    <style>
+        :root {
+            --navy: #002868;
+            --blue: #6598e9;
+            --red: #bf0a30;
+            --paper: #fffff5;
+            --pink-light: #f9e2ed;
+            --yellow: #f5c842;
+            --ink: #24334a;
+            --muted: #59677a;
+            --green: #25633b;
+            --green-light: #eaf5ec;
+            --line: #dce3eb;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: 'IBM Plex Serif', Georgia, serif;
+            line-height: 1.6;
+        }
+
+        .site-nav {
+            min-height: 56px;
+            padding: 10px clamp(14px, 4vw, 36px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            background: var(--navy);
+            color: #fff;
+        }
+
+        .site-nav a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .site-nav__brand {
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .site-nav__home {
+            display: inline-flex;
+            align-items: center;
+            padding: 7px 12px;
+            border: 1px solid rgba(255, 255, 255, .65);
+            border-radius: 6px;
+        }
+
+        a:focus-visible, button:focus-visible, input:focus-visible {
+            outline: 3px solid var(--yellow);
+            outline-offset: 3px;
+        }
+
+        .hero {
+            padding: 24px 20px 28px;
+            background: var(--pink-light);
+            border-bottom: 6px solid var(--yellow);
+        }
+
+        .hero-inner, main, footer {
+            width: min(940px, calc(100% - 32px));
+            margin-inline: auto;
+        }
+
+        .brand {
+            color: var(--red);
+            font-size: .95rem;
+            font-weight: 800;
+        }
+
+        h1 {
+            margin: 12px 0 8px;
+            color: var(--navy);
+            font-size: clamp(2rem, 5vw, 3rem);
+            line-height: 1.12;
+        }
+
+        .hero p {
+            max-width: 760px;
+            margin: 0;
+            color: var(--muted);
+            font-size: 1.08rem;
+        }
+
+        main { padding-block: 26px 48px; }
+
+        .intro {
+            margin-bottom: 22px;
+            padding: 17px 20px;
+            border-left: 5px solid var(--blue);
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        .intro p { margin: 0; }
+
+        .question {
+            min-width: 0;
+            margin: 0;
+            padding: 18px 20px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 5px 16px rgb(36 51 74 / 6%);
+        }
+
+        .question[hidden], .results[hidden], .controls [hidden] { display: none; }
+
+        .question legend {
+            padding: 0 6px;
+            color: var(--navy);
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .question p {
+            margin: 8px 0 12px;
+        }
+
+        .question-count {
+            margin: 0 0 8px;
+            color: var(--navy);
+            font-weight: 700;
+        }
+
+        progress {
+            display: block;
+            width: 100%;
+            height: 12px;
+            margin: 0 0 18px;
+            accent-color: var(--blue);
+        }
+
+        pre {
+            overflow-x: auto;
+            margin: 12px 0;
+            padding: 14px 16px;
+            border-radius: 8px;
+            background: var(--navy);
+            color: #fff;
+            font: .94rem/1.5 'IBM Plex Mono', 'Courier New', monospace;
+            white-space: pre;
+        }
+
+        .choices {
+            display: grid;
+            gap: 7px;
+        }
+
+        .choice {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            padding: 8px 10px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .choice:hover {
+            background: #f3f6fa;
+        }
+
+        .choice input {
+            flex: 0 0 auto;
+            margin: 5px 0 0;
+            accent-color: var(--navy);
+        }
+
+        .short-answer {
+            width: min(100%, 290px);
+            min-height: 42px;
+            padding: 8px 10px;
+            border: 1px solid #8794a5;
+            border-radius: 7px;
+            font: inherit;
+        }
+
+        .feedback {
+            min-height: 1.5em;
+            margin: 10px 0 0 !important;
+            font-weight: 700;
+        }
+
+        .feedback.correct { color: var(--green); }
+        .feedback.incorrect { color: var(--red); }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 26px 0 12px;
+        }
+
+        button {
+            min-height: 44px;
+            padding: 9px 16px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--navy);
+            color: #fff;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button:hover { filter: brightness(.92); }
+
+        button.secondary {
+            border: 2px solid var(--navy);
+            background: #fff;
+            color: var(--navy);
+        }
+
+        .score {
+            min-height: 1.7em;
+            margin: 10px 0;
+            color: var(--navy);
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .results {
+            padding: 20px;
+            border-left: 5px solid var(--green);
+            border-radius: 8px;
+            background: var(--green-light);
+        }
+
+        .results h2 {
+            margin-top: 0;
+            color: var(--green);
+        }
+
+        footer {
+            padding-bottom: 24px;
+            color: var(--muted);
+            font-size: .9rem;
+        }
+
+        @media (max-width: 480px) {
+            .site-nav__brand { font-size: 15px; }
+            .question { padding: 15px; }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=IBM+Plex+Serif:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="site-nav" aria-label="Site navigation">
+        <a class="site-nav__brand" href="class-assignments.html">Ms. Elgin | Cyber 101 &amp; AP CSP</a>
+        <a class="site-nav__home" href="class-assignments.html" aria-label="Student home" title="Student home">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/>
+            </svg>
+        </a>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <span class="brand">OUT-OF-CLASS PRACTICE</span>
+            <h1>Iteration Practice</h1>
+            <p>Practice tracing loops, predicting output, and explaining what makes a loop stop. Work through one question at a time.</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="intro">
+            <p><strong>How to practice:</strong> Read each question carefully and trace the code one pass at a time. You get two attempts per question, with feedback to help you reason through the answer.</p>
+        </div>
+
+        <form id="iteration-quiz">
+            <p class="question-count" id="question-count" aria-live="polite"></p>
+            <progress id="question-progress" value="1" max="10" aria-label="Question progress"></progress>
+            <fieldset class="question" data-answer="true" data-answer-text="Repeating a set of instructions" data-explanation="Iteration means repeating a set of instructions. A loop is one way to create iteration.">
+                <legend>What does iteration mean in programming?</legend>
+                <p>Choose the best definition.</p>
+                <div class="choices">
+                    <label class="choice"><input type="radio" name="q1" value="true"> Repeating a set of instructions</label>
+                    <label class="choice"><input type="radio" name="q1" value="false"> Naming a variable</label>
+                    <label class="choice"><input type="radio" name="q1" value="sometimes"> Comparing two strings</label>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+            </fieldset>
+
+            <fieldset class="question" data-answer="false" data-answer-text="False" data-explanation="The condition is always True, so this loop has no normal stopping point. It continues until it is interrupted or the program is stopped." hidden>
+                <legend>True or False: This loop will stop by itself.</legend>
+                <pre>while True:
+    print("ASCTE")</pre>
+                <div class="choices">
+                    <label class="choice"><input type="radio" name="q2" value="true"> True</label>
+                    <label class="choice"><input type="radio" name="q2" value="false"> False</label>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+            </fieldset>
+
+            <fieldset class="question" data-answer="M" data-answer-text="M" data-explanation="The loop condition is grade != 'M'. When grade becomes M, the condition is False and the loop ends." hidden>
+                <legend>What input stops this loop?</legend>
+                <pre>grade = "P"
+while grade != "M":
+    study()
+    grade = input("Enter the new grade: ")</pre>
+                <label for="q3">Enter the letter that makes the loop stop:</label><br>
+                <input class="short-answer" id="q3" name="q3" type="text" autocomplete="off">
+                <p class="feedback" aria-live="polite"></p>
+            </fieldset>
+
+            <fieldset class="question" data-answer="4" data-answer-text="4 times" data-explanation="range(4) gives 0, 1, 2, and 3: four values, so the loop body runs four times." hidden>
+                <legend>How many times does this loop run?</legend>
+                <pre>for number in range(4):
+    print(number)</pre>
+                <div class="choices">
+                    <label class="choice"><input type="radio" name="q4" value="3"> 3 times</label>
+                    <label class="choice"><input type="radio" name="q4" value="4"> 4 times</label>
+                    <label class="choice"><input type="radio" name="q4" value="5"> 5 times</label>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+            </fieldset>
+
+            <fieldset class="question" data-answer="letters" data-answer-text="It prints A, S, C, T, and E on five separate lines." data-explanation="A for-loop visits each character in the string once. ASCTE has five characters, and print displays each on its own line." hidden>
+                <legend>What happens when a loop iterates through a string?</legend>
+                <pre>for letter in "ASCTE":
+    print(letter)</pre>
+                <div class="choices">
+                    <label class="choice"><input type="radio" name="q5" value="letters"> It prints A, S, C, T, and E on five separate lines.</label>
+                    <label class="choice"><input type="radio" name="q5" value="whole"> It prints the whole word once.</label>
+                    <label class="choice"><input type="radio" name="q5" value="infinite"> It repeats forever.</label>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+            </fieldset>
+
+            <fieldset class="question" data-answer="3,4,5,6,7,8" data-answer-text="3, 4, 5, 6, 7, 8" data-explanation="range(3, 9) starts at 3 and stops before 9, so it produces 3, 4, 5, 6, 7, and 8." hidden>
+                <legend>What values does <code>z</code> take, in order?</legend>
+                <pre>for z in range(3, 9):
+    print(z)</pre>
+                <label for="q6">Enter the values separated by commas:</label><br>
+                <input class="short-answer" id="q6" name="q6" type="text" autocomplete="off" placeholder="Example: 1, 2, 3">
+                <p class="feedback" aria-live="polite"></p>
+            </fieldset>
+
+            <fieldset class="question" data-answer="8" data-answer-text="8" data-explanation="The assignment zum = 0 is inside the loop, so zum is reset on every pass. On the final pass z is 8, leaving zum equal to 8." hidden>
+                <legend>What value is printed at the very end?</legend>
+                <pre>for z in range(3, 9):
+    zum = 0
+    zum = zum + z
+print(zum)</pre>
+                <label for="q7">Enter the final value of <code>zum</code>:</label><br>
+                <input class="short-answer" id="q7" name="q7" type="text" inputmode="numeric" autocomplete="off">
+                <p class="feedback" aria-live="polite"></p>
+            </fieldset>
+
+            <fieldset class="question" data-answer="6" data-answer-text="6 times" data-explanation="The outer loop runs 2 times. For each outer pass, the inner loop runs 3 times, so 2 × 3 = 6 prints of 101." hidden>
+                <legend>How many times is <code>101</code> printed?</legend>
+                <pre>for outer in range(2):
+    print("Cyber")
+    for inner in range(3):
+        print("101")</pre>
+                <div class="choices">
+                    <label class="choice"><input type="radio" name="q8" value="3"> 3 times</label>
+                    <label class="choice"><input type="radio" name="q8" value="5"> 5 times</label>
+                    <label class="choice"><input type="radio" name="q8" value="6"> 6 times</label>
+                    <label class="choice"><input type="radio" name="q8" value="9"> 9 times</label>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+            </fieldset>
+
+            <fieldset class="question" data-answer="5" data-answer-text="5" data-explanation="The string contains three exclamation marks and two spaces. The loop counts both kinds of character, for a total of 5." hidden>
+                <legend>How many times does the condition match?</legend>
+                <pre>message = "frog! apple! spider!"
+count = 0
+for character in message:
+    if character == " " or character == "!":
+        count = count + 1
+print(count)</pre>
+                <label for="q9">Enter the value printed:</label><br>
+                <input class="short-answer" id="q9" name="q9" type="text" inputmode="numeric" autocomplete="off">
+                <p class="feedback" aria-live="polite"></p>
+            </fieldset>
+
+            <fieldset class="question" data-answer="25" data-answer-text="25" data-explanation="range(10) gives 0 through 9. smallSum is 0+1+2+3+4 = 10. largeSum is 5+6+7+8+9 = 35. The program prints 35 - 10 = 25." hidden>
+                <legend>What value does this code print?</legend>
+                <pre>smallSum = 0
+largeSum = 0
+for x in range(10):
+    if x &lt; 5:
+        smallSum = smallSum + x
+    else:
+        largeSum = largeSum + x
+print(largeSum - smallSum)</pre>
+                <label for="q10">Enter the printed value:</label><br>
+                <input class="short-answer" id="q10" name="q10" type="text" inputmode="numeric" autocomplete="off">
+                <p class="feedback" aria-live="polite"></p>
+            </fieldset>
+
+            <div class="controls" id="question-controls">
+                <button id="check-answer" type="button">Check answer</button>
+                <button id="next-question" type="button" hidden>Next question</button>
+            </div>
+            <p class="feedback" id="attempts" aria-live="polite">You have two attempts.</p>
+            <section class="results" id="results" aria-labelledby="results-heading" hidden>
+                <h2 id="results-heading">Practice complete</h2>
+                <p class="score" id="score" role="status" aria-live="polite"></p>
+                <button id="restart-quiz" type="button">Practice again</button>
+            </section>
+        </form>
+    </main>
+
+    <footer>
+        Practice tracing the loop one pass at a time. Submit class assignments through Canvas.
+    </footer>
+
+    <script>
+        const quiz = document.getElementById("iteration-quiz");
+        const questions = Array.from(quiz.querySelectorAll(".question"));
+        const questionCount = document.getElementById("question-count");
+        const progress = document.getElementById("question-progress");
+        const checkButton = document.getElementById("check-answer");
+        const nextButton = document.getElementById("next-question");
+        const attemptsMessage = document.getElementById("attempts");
+        const controls = document.getElementById("question-controls");
+        const results = document.getElementById("results");
+        const score = document.getElementById("score");
+        let currentQuestion = 0;
+        let attemptsRemaining = 2;
+        let correctCount = 0;
+
+        function normalizeAnswer(value) {
+            return value.trim().toLowerCase().replace(/\s+/g, "");
+        }
+
+        function showQuestion() {
+            questions.forEach(function (question, index) {
+                question.hidden = index !== currentQuestion;
+            });
+            questionCount.textContent = "Question " + (currentQuestion + 1) + " of " + questions.length;
+            progress.value = currentQuestion + 1;
+            attemptsRemaining = 2;
+            attemptsMessage.textContent = "You have two attempts.";
+            checkButton.hidden = false;
+            checkButton.disabled = false;
+            nextButton.hidden = true;
+            questions[currentQuestion].querySelector(".feedback").textContent = "";
+        }
+
+        checkButton.addEventListener("click", function () {
+            const question = questions[currentQuestion];
+            const feedback = question.querySelector(".feedback");
+            const selected = question.querySelector('input[type="radio"]:checked');
+            const textInput = question.querySelector('input[type="text"]');
+            const response = selected ? selected.value : (textInput ? textInput.value : "");
+
+            if (!response.trim()) {
+                feedback.textContent = "Choose or enter an answer before checking.";
+                feedback.classList.add("incorrect");
+                return;
+            }
+
+            feedback.classList.remove("correct", "incorrect");
+            if (normalizeAnswer(response) === normalizeAnswer(question.dataset.answer)) {
+                correctCount += 1;
+                feedback.textContent = "Correct! " + question.dataset.explanation;
+                feedback.classList.add("correct");
+                question.querySelectorAll("input").forEach(function (input) {
+                    input.disabled = true;
+                });
+                checkButton.hidden = true;
+                nextButton.hidden = false;
+                return;
+            }
+
+            attemptsRemaining -= 1;
+            feedback.classList.add("incorrect");
+            if (attemptsRemaining > 0) {
+                feedback.textContent = "Not quite. Try once more.";
+                attemptsMessage.textContent = "You have one attempt remaining.";
+            } else {
+                feedback.textContent = "The answer is " + question.dataset.answerText + ". " + question.dataset.explanation;
+                question.querySelectorAll("input").forEach(function (input) {
+                    input.disabled = true;
+                });
+                checkButton.hidden = true;
+                nextButton.hidden = false;
+            }
+        });
+
+        nextButton.addEventListener("click", function () {
+            currentQuestion += 1;
+            if (currentQuestion < questions.length) {
+                showQuestion();
+                return;
+            }
+
+            questionCount.hidden = true;
+            progress.hidden = true;
+            questions.forEach(function (question) {
+                question.hidden = true;
+            });
+            controls.hidden = true;
+            attemptsMessage.hidden = true;
+            results.hidden = false;
+            score.textContent = "You answered " + correctCount + " out of " + questions.length + " questions correctly on your first or second attempt.";
+        });
+
+        document.getElementById("restart-quiz").addEventListener("click", function () {
+            questions.forEach(function (question) {
+                question.querySelectorAll("input").forEach(function (input) {
+                    input.disabled = false;
+                    if (input.type === "radio") {
+                        input.checked = false;
+                    } else {
+                        input.value = "";
+                    }
+                });
+                const feedback = question.querySelector(".feedback");
+                feedback.textContent = "";
+                feedback.classList.remove("correct", "incorrect");
+            });
+            currentQuestion = 0;
+            correctCount = 0;
+            questionCount.hidden = false;
+            progress.hidden = false;
+            controls.hidden = false;
+            attemptsMessage.hidden = false;
+            results.hidden = true;
+            showQuestion();
+        });
+
+        showQuestion();
+    </script>
+</body>
+</html>
